@@ -1,0 +1,39 @@
+<form action="/journals" method="POST" class="needs-validation" novalidate>
+
+  <input type="text" name="destination" class="form-control" required>
+
+  <input type="date" name="arrivalDate" class="form-control" required>
+  <input type="date" name="departureDate" class="form-control" required>
+
+  <textarea name="experience" class="form-control" required></textarea>
+
+  <input type="number" name="rating" min="1" max="5" class="form-control" required>
+
+  <button class="btn btn-primary">Create</button>
+</form>
+
+<script>
+(() => {
+  'use strict';
+  const forms = document.querySelectorAll('.needs-validation');
+
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+
+      const arrival = new Date(form.arrivalDate.value);
+      const departure = new Date(form.departureDate.value);
+
+      if (departure < arrival) {
+        event.preventDefault();
+        alert("Departure must be after arrival");
+      }
+
+      form.classList.add('was-validated');
+    });
+  });
+})();
+</script>
